@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>For Shwethy ✨</title>
+  <meta name="theme-color" content="#ff3d8d" />
+  <style>
+    :root{
+      --glass: rgba(255,255,255,.14);
+      --glass2: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.18);
+      --txt: rgba(255,255,255,.94);
+      --muted: rgba(255,255,255,.78);
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
+      --accent: #ff2d7a;
+    }
+
+    *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      overflow:hidden;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--txt);
+      background: linear-gradient(120deg, #ff3d8d, #ff8a5b, #ffd16a, #7cf7d8, #ff7ab9);
+      background-size: 400% 400%;
+      animation: bgMove 12s ease-in-out infinite;
+    }
+    @keyframes bgMove{
+      0%{ background-position: 0% 50%; }
+      50%{ background-position: 100% 50%; }
+      100%{ background-position: 0% 50%; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      body{ animation:none; }
+      .pages{ transition:none; }
+      .heart, .spark, .flower, .piece{ animation:none !important; }
+    }
+
+    /* Safe area padding (iPhone notch etc.) */
+    .safe{
+      position:absolute; inset:0;
+      padding:
+        calc(env(safe-area-inset-top) + 10px)
+        calc(env(safe-area-inset-right) + 10px)
+        calc(env(safe-area-inset-bottom) + 14px)
+        calc(env(safe-area-inset-left) + 10px);
+    }
+
+    /* Floating hearts (lightweight) */
+    .hearts{ position:absolute; inset:0; pointer-events:none; opacity:.45; overflow:hidden; }
+    .heart{
+      position:absolute;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      will-change: transform;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.12));
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(120vh) rotate(0deg); }
+      to{ transform: translateY(-30vh) rotate(360deg); }
+    }
+
+    .wrap{ position:relative; height:100%; width:100%; }
+
+    /* Pages slider */
+    .pages{
+      height:100%;
+      display:flex;
+      transition: transform 560ms cubic-bezier(.2,.9,.2,1);
+      will-change: transform;
+      touch-action: pan-y;
+    }
+    .page{
+      min-width:100%;
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding: 14px;
+    }
+
+    /* Card */
+    .card{
+      width:min(920px, 94vw);
+      max-height: calc(100vh - 120px);
+      overflow:auto;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(180deg, var(--glass), var(--glass2));
+      border: 1px solid var(--stroke);
+      border-radius: 28px;
+      padding: clamp(16px, 3.2vw, 28px);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .card::-webkit-scrollbar{ width:10px; }
+    .card::-webkit-scrollbar-thumb{ background: rgba(255,255,255,.20); border-radius: 999px; }
+
+    h1{
+      margin: 0 0 8px;
+      font-size: clamp(28px, 6vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -0.6px;
+    }
+    h2{
+      margin: 12px 0 6px;
+      font-size: clamp(18px, 4.4vw, 26px);
+      letter-spacing: -0.2px;
+      opacity: .96;
+      color: rgba(255,255,255,.92);
+    }
+    p{
+      margin: 10px 0 16px;
+      font-size: clamp(16px, 4.1vw, 20px);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      font-weight: 900;
+      letter-spacing: .2px;
+      margin: 10px 0 14px;
+      color: rgba(255,255,255,.92);
+    }
+
+    .row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+
+    /* Buttons (big tap targets) */
+    .btn{
+      border:0;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-weight: 900;
+      letter-spacing: .2px;
+      min-height: 48px;
+      font-size: 16px;
+      transition: transform 120ms ease, opacity 120ms ease;
+      user-select:none;
+      touch-action: manipulation;
+    }
+    .btn:active{ transform: scale(.98); }
+    .btn.primary{
+      background:#fff;
+      color: var(--accent);
+      box-shadow: 0 14px 32px rgba(0,0,0,.18);
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.16);
+      color:#fff;
+      border: 1px solid rgba(255,255,255,.22);
+    }
+    .btn:disabled{
+      opacity:.6;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    /* Dots */
+    .dots{
+      position:absolute;
+      left:50%;
+      bottom:14px;
+      transform: translateX(-50%);
+      display:flex;
+      gap:10px;
+      opacity:.92;
+      pointer-events:none;
+    }
+    .dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.35);
+      transition: transform 220ms ease, background 220ms ease;
+    }
+    .dot.active{ background: rgba(255,255,255,.95); transform: scale(1.25); }
+
+    /* Quote */
+    .quote{
+      background: rgba(0,0,0,.12);
+      border: 1px solid rgba(255,255,255,.16);
+      padding: 12px 14px;
+      border-radius: 18px;
+      color: rgba(255,255,255,.90);
+    }
+    .tiny{ font-size: 14px; color: rgba(255,255,255,.78); margin-top: 10px; line-height: 1.4; }
+
+    /* Sparkles */
+    .burst{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .spark{
+      position:absolute;
+      font-size: 18px;
+      animation: fly 780ms ease-out forwards;
+      will-change: transform;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.12));
+    }
+    @keyframes fly{
+      0%{ transform: translate(0,0) scale(.95); opacity:1; }
+      100%{ transform: translate(var(--dx), var(--dy)) scale(1.15); opacity:0; }
+    }
+
+    /* Gift box panel */
+    .gift{
+      margin-top: 10px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.10);
+      padding: 14px;
+    }
+
+    /* 6 cards */
+    .giftGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .tile{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      padding: 12px;
+      min-height: 92px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:6px;
+      cursor:pointer;
+      transition: transform 120ms ease;
+      user-select:none;
+      touch-action: manipulation;
+    }
+    .tile:active{ transform: scale(.985); }
+    .tile b{ color:#fff; }
+    .tile span{ color: rgba(255,255,255,.80); font-size: 14px; line-height: 1.35; }
+
+    /* Slider */
+    input[type="range"]{
+      width:100%;
+      margin-top:12px;
+      accent-color: white;
+    }
+
+    /* Confetti */
+    .confetti{ position:absolute; inset:0; pointer-events:none; display:none; }
+    .confetti.show{ display:block; }
+    .piece{
+      position:absolute;
+      width:10px; height:14px;
+      border-radius: 3px;
+      opacity:.9;
+      animation: pop 980ms ease-out forwards;
+    }
+    @keyframes pop{
+      0%{ transform: translate(0,0) rotate(0deg); }
+      100%{ transform: translate(var(--dx), var(--dy)) rotate(680deg); opacity:0; }
+    }
+
+    /* Flower blast */
+    .flowers { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .flower {
+      position:absolute;
+      font-size: 28px;
+      animation: flowerPop 1100ms ease-out forwards;
+      will-change: transform;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.12));
+    }
+    @keyframes flowerPop {
+      0%   { transform: translate(0,0) scale(.85) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(420deg); opacity: 0; }
+    }
+
+    /* Mobile / small screens */
+    @media (max-width: 420px){
+      .btn{ width:100%; }
+      .giftGrid{ grid-template-columns: 1fr; }
+      .tile{ min-height: 84px; }
+      .card{ border-radius: 24px; }
+    }
+
+    /* Very large screens */
+    @media (min-width: 1000px){
+      .card{ max-height: calc(100vh - 150px); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="safe">
+    <div class="wrap">
+      <div class="burst" id="burst"></div>
+
+      <div class="pages" id="pages">
+
+        <!-- PAGE 1 -->
+        <section class="page">
+          <div class="card">
+            <div class="pill">🎁 A tiny gift for <span style="font-weight:950;">Shwethy</span></div>
+            <h1>Hi Shwethy ✨</h1>
+
+            <p>
+              I didn’t want to do anything loud. Just something small, cute, and <b>you</b>.
+              So I made this little website like a gift you can open whenever you want 🤍
+            </p>
+
+            <div class="gift">
+              <h2 style="margin:0 0 8px;">Open your gift 🎀</h2>
+              <p class="tiny" style="margin:0 0 10px;">Tap “Open” once. Then hit Continue.</p>
+
+              <div class="row">
+                <button class="btn primary" id="openGiftBtn">Open ✨</button>
+                <button class="btn ghost" id="startBtn" style="display:none;">Continue ➜</button>
+              </div>
+
+              <p id="giftReveal" class="quote" style="display:none; margin-top:12px; white-space:pre-wrap;"></p>
+            </div>
+
+            <p class="tiny">Tip: tap anywhere for sparkles ✨</p>
+          </div>
+        </section>
+
+        <!-- PAGE 2 -->
+        <section class="page">
+          <div class="card">
+            <div class="pill">🧾 Receipts (only facts)</div>
+            <h1>Shwethy facts 😌</h1>
+            <p>Tap a card once → full message. Tap again → a new one.</p>
+
+            <div class="giftGrid">
+              <div class="tile" data-key="smile">
+                <b>Your smile 😄</b>
+                <span>Instant mood change.</span>
+              </div>
+              <div class="tile" data-key="calm">
+                <b>Peace vibes 😌</b>
+                <span>සිත් නිවෙන…</span>
+              </div>
+              <div class="tile" data-key="hustle">
+                <b>Hard-working 💪</b>
+                <span>Model cutie energy.</span>
+              </div>
+              <div class="tile" data-key="heart">
+                <b>Nice heart 🤍</b>
+                <span>Even when angry 😭</span>
+              </div>
+              <div class="tile" data-key="vibe">
+                <b>Your vibe 🌸</b>
+                <span>I can be myself.</span>
+              </div>
+              <div class="tile" data-key="attitude">
+                <b>Attitude 😤</b>
+                <span>Princess behavior.</span>
+              </div>
+            </div>
+
+            <p id="msgText" class="quote" style="margin-top:14px; font-weight:900;">Tap a card above 👆</p>
+
+            <div class="row" style="margin-top:12px;">
+              <button class="btn primary nextBtn">Next ➜</button>
+              <button class="btn ghost prevBtn">← Back</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 3 -->
+        <section class="page">
+          <div class="card">
+            <div class="pill">🎚️ Tiny test</div>
+            <h1>How much do you love me? 😳</h1>
+            <p>Pull the bar. (It stays where you put it 😌)</p>
+
+            <div class="gift" style="margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; font-weight:900; color:#fff;">
+                <span>0% 😐</span>
+                <span>100% 😭💖</span>
+              </div>
+
+              <input id="loveSlider" type="range" min="0" max="100" value="12" step="1" />
+
+              <p id="loveText" class="quote" style="margin-top:12px; font-weight:900;">
+                Current status: 12%… hmm suspicious 🤨
+              </p>
+
+              <div class="row" style="margin-top:12px;">
+                <button class="btn primary" id="loveNext" disabled>Next ➜</button>
+                <button class="btn ghost prevBtn">← Back</button>
+              </div>
+
+              <p class="tiny">Unlock rule: set it to at least <b>70%</b> 😌</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4 -->
+        <section class="page">
+          <div class="card">
+            <div class="pill">💌 A small note</div>
+            <h1>A small note from me 🤍</h1>
+            <p class="tiny" style="margin-top:-4px;">(It types like I’m actually talking to you.)</p>
+
+            <p class="quote" id="typeBox" style="white-space:pre-wrap;"></p>
+
+            <div class="row" style="margin-top:12px;">
+              <button class="btn ghost" id="retypeBtn">Replay ✨</button>
+              <button class="btn primary nextBtn">Next ➜</button>
+              <button class="btn ghost prevBtn">← Back</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5 -->
+        <section class="page">
+          <div class="card" style="position:relative;">
+            <div class="confetti" id="confetti"></div>
+
+            <div class="pill">🎀 One last surprise</div>
+            <h1>Okay… here’s the real gift 🥺</h1>
+            <p>
+              I was honestly shy to do the whole “be my Valentine” thing…
+              because you’re not my girlfriend yet 😭🤍
+              But I still wanted to make you feel valued — because you are.
+            </p>
+
+            <div class="quote">
+              <h2 style="margin:0 0 8px;">Dinner is planned ✅</h2>
+              <p style="margin:0; color:rgba(255,255,255,.88);">
+                📍 <b>Galle Face Hotel</b><br/>
+                🗓️ <b>Wednesday, Feb 18, 2026</b><br/>
+                ⏰ <b>7:30 PM</b><br/>
+                💬 Just come as you 🤍
+              </p>
+            </div>
+
+            <div class="row" style="margin-top:12px;">
+              <button class="btn primary" id="okBtn">Okay 😌</button>
+              <button class="btn ghost" id="panicBtn">I’m shy 🥺</button>
+              <button class="btn ghost nextBtn">Final page ➜</button>
+            </div>
+
+            <p id="finalText" style="margin-top:12px; font-weight:950;"></p>
+
+            <div class="row" style="margin-top:12px;">
+              <button class="btn ghost prevBtn">← Back</button>
+            </div>
+
+            <p class="tiny">I just want you there. That’s it. 🤍</p>
+          </div>
+        </section>
+
+        <!-- PAGE 6 -->
+        <section class="page">
+          <div class="card" style="position:relative;">
+            <div class="pill">💐 Final extra</div>
+            <h1>Happy Valentine’s my Shwethyyyy 😭💖</h1>
+
+            <p class="quote">
+              Since I couldn’t give you something in person right now…
+              here’s a little bouquet blast + a big hug in website form 🤍
+            </p>
+
+            <div class="row" style="margin-top:12px;">
+              <button class="btn primary" id="flowerBtn">BOUQUET BLAST 🌷</button>
+              <button class="btn ghost" id="happyBtn">Say it again 😭💖</button>
+            </div>
+
+            <p id="surpriseText" style="margin-top:12px; font-weight:950;"></p>
+
+            <div class="row" style="margin-top:12px;">
+              <button class="btn ghost prevBtn">← Back</button>
+              <button class="btn ghost" id="restartBtn">Restart ↺</button>
+            </div>
+
+            <p class="tiny">Okay bye. I’m blushing now 😭</p>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="dots" id="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ---------- helpers ----------
+  const vibrate = (ms=15) => { try { navigator.vibrate?.(ms); } catch(_){} };
+
+  // sparkles (throttled)
+  const burstLayer = document.getElementById("burst");
+  const sparks = ["✨","💖","🌸","💫","🤍","💘","🥺","😍"];
+  let lastBurst = 0;
+  let isSwiping = false;
+
+  function sparkle(x,y,count=6){
+    const now = performance.now();
+    if(now - lastBurst < 120) return;
+    lastBurst = now;
+
+    for(let i=0;i<count;i++){
+      const s = document.createElement("div");
+      s.className="spark";
+      s.textContent = sparks[(Math.random()*sparks.length)|0];
+      s.style.left = x+"px";
+      s.style.top = y+"px";
+      s.style.setProperty("--dx", (Math.random()*220 - 110) + "px");
+      s.style.setProperty("--dy", (Math.random()*-200 - 80) + "px");
+      burstLayer.appendChild(s);
+      setTimeout(()=>s.remove(), 820);
+    }
+  }
+
+  window.addEventListener("pointerdown",(e)=>{
+    if(isSwiping) return;
+    if(Math.random() < 0.65) sparkle(e.clientX, e.clientY, 6);
+  }, { passive:true });
+
+  // ---------- navigation ----------
+  const pagesEl = document.getElementById("pages");
+  const dots = [...document.querySelectorAll(".dot")];
+  let page = 0;
+
+  function setPage(n){
+    page = Math.max(0, Math.min(dots.length-1, n));
+    pagesEl.style.transform = `translateX(${-100*page}%)`;
+    dots.forEach((d,i)=>d.classList.toggle("active", i===page));
+    vibrate(10);
+  }
+
+  document.querySelectorAll(".nextBtn").forEach(b => b.addEventListener("click", ()=>setPage(page+1)));
+  document.querySelectorAll(".prevBtn").forEach(b => b.addEventListener("click", ()=>setPage(page-1)));
+
+  // swipe support
+  let startX=0,startY=0, swiping=false;
+  pagesEl.addEventListener("pointerdown",(e)=>{
+    swiping=true; isSwiping=true;
+    startX=e.clientX; startY=e.clientY;
+  }, { passive:true });
+
+  pagesEl.addEventListener("pointerup",(e)=>{
+    if(!swiping) return;
+    swiping=false;
+    setTimeout(()=>{ isSwiping=false; }, 90);
+    const dx=e.clientX-startX;
+    const dy=e.clientY-startY;
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)){
+      if(dx<0) setPage(page+1);
+      else setPage(page-1);
+    }
+  }, { passive:true });
+
+  // ---------- hearts ----------
+  const heartsEl = document.getElementById("hearts");
+  const heartChars = ["💗","💖","💘","❤️","💕","💞","🌸"];
+  for(let i=0;i<10;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent = heartChars[(Math.random()*heartChars.length)|0];
+    h.style.left=(Math.random()*100)+"%";
+    h.style.animationDuration=(7+Math.random()*10)+"s";
+    h.style.animationDelay=(Math.random()*-10)+"s";
+    h.style.fontSize=(18+Math.random()*18)+"px";
+    heartsEl.appendChild(h);
+  }
+
+  // ---------- Page 1: OPEN shows whole message ONCE ----------
+  const openGiftBtn = document.getElementById("openGiftBtn");
+  const giftReveal = document.getElementById("giftReveal");
+  const startBtn = document.getElementById("startBtn");
+
+  const giftFullMessage =
+`Okay so… I made you this tiny website gift because you deserve effort 🤍✨
+
+I didn’t want to do anything loud — just something cute and personal.
+And yeah… I’m doing this while I have my finals tonight 😭 but I still sat and made it,
+because you’re worth the effort, Shwethy.
+
+Now press Continue 😌`;
+
+  openGiftBtn.addEventListener("click",(e)=>{
+    giftReveal.style.display="block";
+    giftReveal.textContent = giftFullMessage;
+    startBtn.style.display="inline-block";
+    openGiftBtn.disabled = true;
+    openGiftBtn.style.opacity = .75;
+    vibrate(20);
+    sparkle(e.clientX, e.clientY, 10);
+  });
+
+  startBtn.addEventListener("click", ()=> setPage(1));
+
+  // ---------- Page 2: receipts (6 cards) ----------
+  const msgText = document.getElementById("msgText");
+  const tail = [
+    "That’s the truth 😌",
+    "No arguments, please.",
+    "Accept it and move on 😭",
+    "Okay? Okay.",
+    "I said what I said 💖"
+  ];
+
+  const map = {
+    smile: [
+      "When I see you smile, I automatically smile too 😭🤍 It’s like a blessing you were born with.",
+      "Your smile fixes my mood without even trying 😌✨",
+      "Your smile is honestly my weakness… and I’m not even hiding it 🫶"
+    ],
+    calm: [
+      "I feel so calm when I see you 😌🤍 Like my brain finally shuts up for a second.",
+      "සිත් නිවෙන රූපයක් 🤍 (that’s you, always).",
+      "You’re peace. Like… actual peace 🌙"
+    ],
+    hustle: [
+      "I appreciate how hard-working you are. I hope you achieve everything in modelling, cutie 💪🤍",
+      "You keep going even when it’s hard — and I respect that so much 😌",
+      "Model cutie energy + hard work = unstoppable 😭✨"
+    ],
+    heart: [
+      "You have a really nice heart… even though you get angry very quickly 😭🤍",
+      "You never hesitate to help people when it matters — I genuinely love you for that 🫶",
+      "You care more than you pretend. That’s rare, and I notice it 💖"
+    ],
+    vibe: [
+      "Your vibe makes me feel like I can be myself when I’m with you 🌸",
+      "You’re completely different — rare — not like everyone else 😌✨",
+      "With you, I don’t feel like I have to pretend. That’s why you’re special 🤍"
+    ],
+    attitude: [
+      "I love your attitude, princess 😤🤍 Keep it up — I’ll take care of the rest 😌",
+      "Your attitude is powerful. Don’t ever dim it for anyone.",
+      "Princess behavior. Keep it. I’ll manage the chaos 😭"
+    ]
+  };
+
+  let lastLine = "";
+  function pickDifferent(arr){
+    let line = arr[(Math.random()*arr.length)|0];
+    let tries = 0;
+    while(line===lastLine && tries<8){
+      line = arr[(Math.random()*arr.length)|0];
+      tries++;
+    }
+    lastLine = line;
+    return line;
+  }
+
+  document.querySelectorAll(".tile").forEach(tile=>{
+    tile.addEventListener("click",(e)=>{
+      const key = tile.dataset.key;
+      const base = pickDifferent(map[key] || ["Okay you’re cute 😭"]);
+      const t = tail[(Math.random()*tail.length)|0];
+      msgText.textContent = `${base} ${t}`;
+      vibrate(15);
+      if(!isSwiping && Math.random()<0.75) sparkle(e.clientX, e.clientY, 7);
+    });
+  });
+
+  // ---------- Page 3: love slider (stable) ----------
+  const loveSlider = document.getElementById("loveSlider");
+  const loveText = document.getElementById("loveText");
+  const loveNext = document.getElementById("loveNext");
+
+  const loveLines = [
+    { at: 0,  text: "0%? okay you’re just here for fun 😭" },
+    { at: 10, text: "Hmm… a little? okay okay 😌" },
+    { at: 25, text: "25%? that’s cute. I’ll take it 🤍" },
+    { at: 40, text: "40%… you’re starting to confess 😳" },
+    { at: 55, text: "55%?? okay now I’m smiling like an idiot 😭" },
+    { at: 70, text: "70% is basically ‘I miss you’ 👀" },
+    { at: 85, text: "85%… okay you’re obsessed. I knew it 😌💖" },
+    { at: 100,text: "100%?? nah you’re finished 😭💘" }
+  ];
+  function loveMessage(v){
+    let msg = loveLines[0].text;
+    for(const item of loveLines){
+      if(v >= item.at) msg = item.text;
+    }
+    return msg;
+  }
+  function updateLove(v){
+    v = Math.max(0, Math.min(100, Number(v)));
+    loveSlider.value = String(v);
+    loveText.textContent = `Current status: ${v}%… ${loveMessage(v)}`;
+    if(v >= 70){
+      loveNext.disabled = false;
+      loveNext.style.opacity = 1;
+      loveNext.style.cursor = "pointer";
+    } else {
+      loveNext.disabled = true;
+      loveNext.style.opacity = .6;
+      loveNext.style.cursor = "not-allowed";
+    }
+  }
+  loveSlider.addEventListener("input",(e)=> updateLove(e.target.value));
+  loveSlider.addEventListener("change",(e)=> updateLove(e.target.value));
+  loveSlider.addEventListener("pointerdown",(e)=> e.stopPropagation(), { passive:true });
+  loveNext.addEventListener("click", ()=> setPage(3));
+  updateLove(12);
+
+  // ---------- Page 4: typewriter + replay ----------
+  const typeBox = document.getElementById("typeBox");
+  const retypeBtn = document.getElementById("retypeBtn");
+
+  const letter =
+`Shwethy… I’m not the best at being “soft” out loud 😭
+but I wanted you to feel how important you are to me.
+
+I’m doing this while I have my finals tonight — and yeah I’m tired —
+but I still sat and made this, because you’re worth effort. 🤍✨
+
+When I see you smile, I literally smile too… it’s like a blessing you have.
+And whenever I see you, I feel calm — like my brain finally shuts up for a second 😌
+
+I appreciate how hard-working you are. I genuinely hope you achieve everything in modelling, cutie 💪🤍
+You have a really nice heart even though you get angry quickly 😭 and you never hesitate to help people when it matters…
+I love you for that.
+
+And your vibe… when I’m with you I can actually be myself.
+You feel different. Rare. Not like everyone else. 🌙✨
+
+So yeah… this is me trying.
+Not perfect, but real.
+Because you matter to me, Shwethy. 💖`;
+
+  let typingTimer = null;
+  function typeIt(){
+    clearInterval(typingTimer);
+    typeBox.textContent = "";
+    let i=0;
+    typingTimer = setInterval(()=>{
+      typeBox.textContent += letter[i] || "";
+      i++;
+      if(i >= letter.length) clearInterval(typingTimer);
+    }, 18);
+  }
+  typeIt();
+  retypeBtn.addEventListener("click", ()=> typeIt());
+
+  // ---------- confetti ----------
+  const confetti = document.getElementById("confetti");
+  function launchConfetti(){
+    confetti.innerHTML="";
+    confetti.classList.add("show");
+    const colors=["#fff","#ffd1e8","#ffe6a8","#d4fff0","#e1d1ff"];
+    for(let i=0;i<48;i++){
+      const p=document.createElement("div");
+      p.className="piece";
+      p.style.left=(Math.random()*100)+"%";
+      p.style.top="55%";
+      p.style.background=colors[(Math.random()*colors.length)|0];
+      p.style.setProperty("--dx",(Math.random()*600-300)+"px");
+      p.style.setProperty("--dy",(Math.random()*-520-160)+"px");
+      confetti.appendChild(p);
+    }
+    setTimeout(()=>confetti.classList.remove("show"), 1050);
+  }
+
+  // ---------- Page 5 ----------
+  const finalText = document.getElementById("finalText");
+  document.getElementById("okBtn").addEventListener("click",(e)=>{
+    finalText.textContent = "Okay 😌 That’s all I wanted. Just you being there. I’ll handle the rest 🤍";
+    sparkle(e.clientX, e.clientY, 8);
+    launchConfetti();
+    vibrate(25);
+  });
+  document.getElementById("panicBtn").addEventListener("click",(e)=>{
+    const lines = [
+      "Aww don’t be shy 😭 I’ll be nervous too — we can be nervous together 🤍",
+      "Shy?? Okay cute. I’ll act calm for both of us 😌",
+      "It’s okay, just show up. I’ll do the talking (I’m lying) 💀"
+    ];
+    finalText.textContent = lines[(Math.random()*lines.length)|0];
+    sparkle(e.clientX, e.clientY, 7);
+    vibrate(20);
+  });
+
+  // ---------- Page 6: bouquet blast ----------
+  const surpriseText = document.getElementById("surpriseText");
+
+  function flowerBlast(x, y, count=28){
+    const layer = document.createElement("div");
+    layer.className = "flowers";
+    document.body.appendChild(layer);
+
+    const flowers = ["🌷","💐","🌹","🌸","🌺","🪻"];
+    for(let i=0;i<count;i++){
+      const f = document.createElement("div");
+      f.className = "flower";
+      f.textContent = flowers[(Math.random()*flowers.length)|0];
+      f.style.left = x + "px";
+      f.style.top = y + "px";
+      f.style.setProperty("--dx", (Math.random()*560 - 280) + "px");
+      f.style.setProperty("--dy", (Math.random()*-560 - 180) + "px");
+      f.style.animationDelay = (Math.random()*120) + "ms";
+      layer.appendChild(f);
+    }
+    setTimeout(()=>layer.remove(), 1400);
+  }
+
+  document.getElementById("flowerBtn").addEventListener("click",(e)=>{
+    surpriseText.textContent = "SURPRISE 💐🌷 Bouquet blast just for you 😭🤍";
+    flowerBlast(e.clientX, e.clientY, 34);
+    launchConfetti();
+    vibrate(30);
+  });
+
+  document.getElementById("happyBtn").addEventListener("click",(e)=>{
+    surpriseText.textContent = "Happy Valentine’s my Shwethyyyy 😭💖🌷";
+    flowerBlast(e.clientX, e.clientY, 26);
+    sparkle(e.clientX, e.clientY, 10);
+    launchConfetti();
+    vibrate(35);
+  });
+
+  // ---------- Restart ----------
+  document.getElementById("restartBtn").addEventListener("click", ()=>{
+    // page 1
+    giftReveal.style.display = "none";
+    startBtn.style.display = "none";
+    openGiftBtn.disabled = false;
+    openGiftBtn.style.opacity = 1;
+
+    // page 2
+    msgText.textContent = "Tap a card above 👆";
+
+    // page 3
+    updateLove(12);
+
+    // page 4
+    typeIt();
+
+    // page 5/6
+    finalText.textContent = "";
+    surpriseText.textContent = "";
+
+    setPage(0);
+    vibrate(20);
+  });
+
+  // start
+  setPage(0);
+</script>
+</body>
+</html>
